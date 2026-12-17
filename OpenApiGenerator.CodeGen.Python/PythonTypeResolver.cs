@@ -63,7 +63,8 @@ public class PythonTypeResolver : TypeResolver
     {
         var type = schema.Type switch
         {
-            "string" => "StrictStr",
+            // plain str (not StrictStr) so coerce_numbers_to_str in Code.DTO.liquid applies: API sometimes returns numbers in string fields
+            "string" => "str",
             "integer" => "StrictInt",
             "number" => "StrictFloat",
             "boolean" => "StrictBool",

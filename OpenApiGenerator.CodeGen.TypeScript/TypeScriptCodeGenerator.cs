@@ -65,7 +65,9 @@ public class TypeScriptCodeGenerator : BaseCodeGenerator
                             child.DependentTypes = [];
                         }
 
-                        dto.DependentTypes = dto.DependentTypes.Where(x => x.ClassName != dto.ClassName).DistinctBy(x => x.ClassName).ToList();
+                        dto.DependentTypes = dto.DependentTypes
+                            .Where(x => x.ClassName != dto.ClassName && dto.Childs.All(c => c.ClassName != x.ClassName))
+                            .DistinctBy(x => x.ClassName).ToList();
                     }
                 }
                 

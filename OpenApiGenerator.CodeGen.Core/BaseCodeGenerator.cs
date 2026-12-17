@@ -127,12 +127,20 @@ public abstract class BaseCodeGenerator
                         var parameter = parameters.FirstOrDefault(x => x.In != ParameterLocation.Query);
                         if (parameter is not null)
                         {
-                            parameter.Schema.Example = parameter.Example;
-                            operationBinding.GetParameter = new LiquidPropertyBinding()
+                            try
                             {
-                                Name = parameter.Name,
-                                Type = Settings.TypeResolver.Resolve(parameter.Schema)
-                            };
+                                parameter.Schema.Example = parameter.Example;
+                                operationBinding.GetParameter = new LiquidPropertyBinding()
+                                {
+                                    Name = parameter.Name,
+                                    Type = Settings.TypeResolver.Resolve(parameter.Schema)
+                                };
+                            }
+                            catch (Exception e)
+                            {
+                                Console.WriteLine(e);
+                                throw;
+                            }
                         }
 
                         operationBinding.QueryParameters = parameters

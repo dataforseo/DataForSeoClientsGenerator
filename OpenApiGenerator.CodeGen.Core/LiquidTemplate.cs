@@ -173,7 +173,8 @@ static class LiquidFilters
 {
     private static List<string> SyntaxKeys = new()
     {
-        "default"
+        "default",
+        "goto"
     };
 
     public static ValueTask<FluidValue> Csharpdocs(FluidValue input, FilterArguments arguments, TemplateContext context)
